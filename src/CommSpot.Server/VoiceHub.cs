@@ -25,7 +25,7 @@ internal sealed partial class VoiceHub(Room room, JoinLimiter limiter, UdpRelay 
             LogBlocked(log, ip);
             return Fail("Too many attempts. Try again later.");
         }
-        if (!KeyMatches(request.AccessKey, opts.AccessKey))
+        if (opts.RequireAccessKey && !KeyMatches(request.AccessKey, opts.AccessKey))
         {
             limiter.RecordFailure(ip);
             LogBadKey(log, ip);
@@ -40,10 +40,10 @@ internal sealed partial class VoiceHub(Room room, JoinLimiter limiter, UdpRelay 
         {
             return Fail("Someone here already has that name.");
         }
-        var session = room.Add(Context.ConnectionId, name, opts.MaxMembers);
+        var session = room.Add(Context.ConnectionId, name, opts.MaxMembers, ip, Math.Max(1, opts.MaxMembersPerIp));
         if (session is null)
         {
-            return Fail("Room is full or you already joined.");
+            return Fail("The room is full right now.");
         }
 
         await Groups.AddToGroupAsync(Context.ConnectionId, RoomGroup).ConfigureAwait(false);

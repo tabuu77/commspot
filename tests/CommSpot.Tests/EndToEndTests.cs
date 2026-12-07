@@ -26,6 +26,7 @@ public sealed class EndToEndTests : IAsyncLifetime
         {
             b.WebHost.UseUrls("http://127.0.0.1:0");
             b.Configuration["AccessKey"] = Key;
+            b.Configuration["RequireAccessKey"] = "true"; // these tests cover the key-protected mode
             b.Configuration["VoiceHost"] = "127.0.0.1";
             b.Configuration["VoicePort"] = "0";
         });
@@ -252,6 +253,31 @@ public sealed class EndToEndTests : IAsyncLifetime
         await spy.StartAsync();
         Assert.NotNull(await spy.InvokeAsync<string?>(HubNames.SendChat, "hello"));
         Assert.NotNull(await spy.InvokeAsync<string?>(HubNames.SendDirect, a.UserId, "hello"));
+    }
+
+    [Fact]
+    public async Task OpenRoom_JoinsWithoutKey_ButStillCapsTheRoomAndChecksNames()
+    {
+        await using var open = CommSpotServer.Build([], b =>
+        {
+            b.WebHost.UseUrls("http://127.0.0.1:0");
+            b.Configuration["VoiceHost"] = "127.0.0.1";
+            b.Configuration["VoicePort"] = "0";
+            b.Configuration["MaxMembers"] = "3";
+            b.Configuration["MaxMembersPerIp"] = "2";
+        });
+        await open.StartAsync();
+        string url = open.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.First();
+        await using var a = new VoiceClient();
+        await using var b = new VoiceClient();
+        await using var c = new VoiceClient();
+        await using var d = new VoiceClient();
+        Assert.Null(await a.ConnectAsync(url, "", "Alice"));
+        Assert.NotNull(await d.ConnectAsync(url, "", "alice"));   // names still unique
+        Assert.NotNull(await d.ConnectAsync(url, "", "<script>")); // names still validated
+        Assert.Null(await b.ConnectAsync(url, "", "Bob"));
+        Assert.NotNull(await c.ConnectAsync(url, "", "Carol"));    // one IP can't fill the room
+        await open.StopAsync();
     }
 
     [Fact]

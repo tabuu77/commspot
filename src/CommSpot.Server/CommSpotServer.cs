@@ -21,7 +21,7 @@ public static class CommSpotServer
 
         builder.Services.AddOptions<ServerOptions>()
             .Bind(builder.Configuration)
-            .Validate(o => o.AccessKey.Length >= ServerOptions.MinAccessKeyLength,
+            .Validate(o => !o.RequireAccessKey || o.AccessKey.Length >= ServerOptions.MinAccessKeyLength,
                 $"COMMSPOT_AccessKey must be at least {ServerOptions.MinAccessKeyLength} characters.")
             .Validate(o => o.VoicePort is >= 0 and <= 65535, "VoicePort out of range.")
             .ValidateOnStart();
