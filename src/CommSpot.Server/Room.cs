@@ -13,11 +13,12 @@ internal sealed class Room
 
     public IEnumerable<VoiceSession> Sessions => _bySession.Values;
 
-    public VoiceSession? Add(string connectionId, string name, int maxMembers)
+    public VoiceSession? Add(string connectionId, string name, int maxMembers, string ip = "", int maxPerIp = int.MaxValue)
     {
         lock (_joinGate)
         {
-            if (_byConnection.ContainsKey(connectionId) || _byConnection.Count >= maxMembers)
+            if (_byConnection.ContainsKey(connectionId) || _byConnection.Count >= maxMembers
+                || _byConnection.Values.Count(s => s.Ip == ip) >= maxPerIp)
             {
                 return null;
             }
@@ -29,7 +30,7 @@ internal sealed class Room
             while (_bySession.ContainsKey(sessionId));
 
             var session = new VoiceSession(connectionId, Interlocked.Increment(ref _nextUserId), sessionId, name,
-                Protocol.VoiceCrypto.NewKey());
+                Protocol.VoiceCrypto.NewKey()) { Ip = ip };
             _byConnection[connectionId] = session;
             _bySession[sessionId] = session;
             return session;

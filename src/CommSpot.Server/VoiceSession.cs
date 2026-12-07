@@ -48,6 +48,9 @@ internal sealed class VoiceSession : IDisposable
     public int UserId { get; }
     public uint SessionId { get; }
     public string Name { get; }
+
+    /// <summary>Client IP at join time (for the per-IP member cap). Never sent to other members.</summary>
+    public string Ip { get; init; } = string.Empty;
     public volatile bool Muted;
     public volatile bool Sharing;
 

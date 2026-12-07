@@ -261,7 +261,7 @@ public partial class MainWindow : Window, ISettingsHost
         });
         try
         {
-            string? err = await client.ConnectAsync(_settings.Server, KeyBox.Text ?? "", NameBox.Text ?? "");
+            string? err = await client.ConnectAsync(_settings.Server, "", NameBox.Text ?? "");
             if (err is not null)
             {
                 await client.DisposeAsync();
@@ -280,7 +280,6 @@ public partial class MainWindow : Window, ISettingsHost
         }
 
         _client = client;
-        KeyBox.Text = string.Empty; // don't keep the key in the UI
         _settings.Name = NameBox.Text ?? "";
         _settings.Save();
         ApplySettings();

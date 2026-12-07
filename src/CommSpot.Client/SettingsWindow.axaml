@@ -110,7 +110,7 @@
           <TextBlock Classes="label" Text="Text chat and private messages"/>
           <TextBlock Classes="body" Text="Messages travel over the same encrypted HTTPS connection and go only to the room, or only to the one person for private messages. The server passes them on and never saves them. Your chat history is saved only on this PC (in your user folder), so anyone who can sign in to your Windows account can read it."/>
           <TextBlock Classes="label" Text="Signing in"/>
-          <TextBlock Classes="body" Text="Joining uses HTTPS (TLS 1.2 or newer). The access key is never saved on your computer; you type it each time."/>
+          <TextBlock Classes="body" Text="Joining uses HTTPS (TLS 1.2 or newer). There is no join code: anyone with the app can join the room, so don't say anything you wouldn't say in a bar. The room holds up to 10 people and names must be unique."/>
           <TextBlock Classes="label" Text="Updates"/>
           <TextBlock Classes="body" Text="Every update is digitally signed (Ed25519). The app checks the signature, the file's size and its SHA-256 checksum before installing, and refuses older versions. The server doesn't hold the signing key, so even a hacked server can't push a fake update."/>
           <TextBlock Classes="label" Text="Push to talk"/>

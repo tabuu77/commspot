@@ -85,3 +85,7 @@ UDP: 7777,7778,50000
 | `ChatMessage` / `DirectMessage` from server (client side) | Re-validated (text and names); DMs must be to or from this user; shown as plain selectable text (no links or markup) | History is saved only on the user's PC (`%APPDATA%\CommSpot\chats`, one file per conversation, newest 1000, damaged files ignored, file names derived from a hex key so a name can't escape the folder) |
 
 Known limits: private messages are identified by display name. Until accounts exist, someone who joins later under the same name (after the original person left) continues that conversation window. Messages are encrypted in transit (TLS) but readable by the server while relayed (hop-by-hop, same as voice).
+
+## Open room (v0.6.1, owner's decision 2026-12-06)
+
+The shared access key is off by default (`RequireAccessKey=false`). Anyone with the app can join, hear voice, read and send chat, and watch screen shares. Remaining protections: room cap (10), at most 3 members per client IP (so one person can't fill the room), unique validated names, chat/voice/video rate limits, nginx per-IP request and connection limits, and Cloudflare in front. To turn the key back on: set `COMMSPOT_RequireAccessKey=true` (with `COMMSPOT_AccessKey`) in `/etc/commspot/secrets.env` and restart. Recommended next: owner kick/ban.

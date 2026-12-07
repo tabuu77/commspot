@@ -40,8 +40,6 @@
       <StackPanel>
         <TextBlock Classes="label" Text="Your name"/>
         <TextBox x:Name="NameBox" MaxLength="32" PlaceholderText="1-32 letters or numbers"/>
-        <TextBlock Classes="label" Text="Access key"/>
-        <TextBox x:Name="KeyBox" PasswordChar="●" RevealPassword="False"/>
         <Button x:Name="JoinButton" Classes="primary" Margin="0,20,0,0" Content="Join"/>
       </StackPanel>
     </ScrollViewer>
